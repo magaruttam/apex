@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T06:40:09.058704+00:00",
+  "title": "Design System: Apex Computer Institute",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Near-black"
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Panel"
+      },
+      "action": {
+        "role": "primary",
+        "displayName": "Logo red-orange"
+      },
+      "link": {
+        "role": "accent",
+        "displayName": "Light red-orange"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page headings"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text"
+      }
+    },
+    "shadows": [
+      {
+        "name": "menu",
+        "value": "0 18px 28px -12px rgb(0 0 0 / 0.7)",
+        "purpose": "Open phone menu only"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Task reveal and arrow nudge"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "lg",
+        "value": "1080px"
+      },
+      {
+        "name": "md",
+        "value": "820px"
+      },
+      {
+        "name": "sm",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action in a section.",
+      "html": "<button class=\"ds-btn\">Send on WhatsApp</button>",
+      "css": ".ds-btn{min-height:52px;padding:12px 24px;border:0;border-radius:10px;background:#cf3019;color:#fff;font:700 17px Figtree,sans-serif}.ds-btn:hover{background:#a92511}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The clear institute",
+    "overview": "The user chose the category standard on purpose. Keep it familiar.",
+    "keyCharacteristics": [
+      "Near-black page",
+      "Red-orange actions",
+      "Plain words",
+      "Working course samples"
+    ],
+    "rules": [],
+    "dos": [
+      "Do say \"call for current fees\" where a fact is not confirmed."
+    ],
+    "donts": [
+      "Don't add stock photos of other people's classrooms."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "415fd53d5e40d0def298e51f7935020a40993f5c22cd3ba319369dd3f994ac6a"
+  }
+}
