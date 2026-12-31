@@ -96,15 +96,16 @@ export const COURSES: Course[] = [
 
 export const SUBJECTS = ['Mathematics', 'Science', 'Accounts', 'Economics']
 
-export const ENQUIRY_OPTIONS = [
-  ...COURSES.map((c) => c.name),
-  'Japanese language',
-  'Korean language',
-  'Class 10 tuition',
-  'Class 11 tuition',
-  'Class 12 tuition',
-  'Not sure yet, please advise me',
+/** The enquiry form's course choices, grouped as the course window groups them. */
+export const ENQUIRY_GROUPS: { label: string; options: string[] }[] = [
+  { label: 'Computer courses', options: COURSES.map((c) => c.name) },
+  { label: 'Languages', options: ['Japanese language', 'Korean language'] },
+  {
+    label: 'School tuition',
+    options: ['Class 10 tuition', 'Class 11 tuition', 'Class 12 tuition'],
+  },
 ]
+export const ENQUIRY_UNSURE = 'Not sure yet, please advise me'
 
 export interface Photo {
   src: string

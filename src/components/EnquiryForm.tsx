@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react'
-import { ENQUIRY_OPTIONS, PHONE, TEL, WHATSAPP } from '../data.ts'
+import { ENQUIRY_GROUPS, ENQUIRY_UNSURE, PHONE, TEL, WHATSAPP } from '../data.ts'
 import { Icon } from './Icons.tsx'
 
 type Errors = Partial<Record<'name' | 'phone' | 'course', string>>
@@ -96,16 +96,21 @@ export function EnquiryForm({
         <input {...field('phone')} type="tel" autoComplete="tel" />
         {error('phone')}
       </div>
-      <div className={full ? 'field-pair' : 'contents'}>
+      <div className="contents">
         <div className="field">
           <label htmlFor={`${id}-course`}>Course</label>
           <select {...field('course')} defaultValue="">
             <option value="" disabled>
               Choose a course
             </option>
-            {ENQUIRY_OPTIONS.map((option) => (
-              <option key={option}>{option}</option>
+            {ENQUIRY_GROUPS.map((group) => (
+              <optgroup key={group.label} label={group.label}>
+                {group.options.map((option) => (
+                  <option key={option}>{option}</option>
+                ))}
+              </optgroup>
             ))}
+            <option>{ENQUIRY_UNSURE}</option>
           </select>
           {error('course')}
         </div>
