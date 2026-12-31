@@ -1,43 +1,60 @@
 import { EnquiryForm } from '../components/EnquiryForm.tsx'
 import { Icon } from '../components/Icons.tsx'
 import { PageTitle } from '../components/Layout.tsx'
-import { MAP, PHONE, TEL, WHATSAPP } from '../data.ts'
+import { MAP, MAP_EMBED, PHONE, TEL, WHATSAPP } from '../data.ts'
 
 export default function Contact() {
   return (
     <>
       <PageTitle title="Contact us">
-        Call, message or visit. We are happy to help you choose a course.
+        Call, message or visit. One number for calls and WhatsApp.
       </PageTitle>
       <div className="wrap contact">
-        <div className="ways">
-          <section>
-            <h2>Call</h2>
-            <a className="phone" href={TEL}>
-              {PHONE}
+        <section className="reach" aria-labelledby="reach-title">
+          <h2 id="reach-title" className="reach-label">
+            Call or WhatsApp
+          </h2>
+          <a className="reach-number" href={TEL}>
+            {PHONE}
+          </a>
+          <div className="reach-actions">
+            <a className="button raised yellow" href={TEL}>
+              <span className="chip">
+                <Icon name="phone" />
+              </span>
+              Call now
             </a>
-          </section>
-          <section>
-            <h2>WhatsApp</h2>
-            <p>Use the same number, or start a chat now.</p>
-            <a className="text-link" href={WHATSAPP}>
-              <Icon name="chat" /> Open WhatsApp
+            <a className="button raised white" href={WHATSAPP}>
+              <span className="chip">
+                <Icon name="chat" />
+              </span>
+              Chat on WhatsApp
             </a>
-          </section>
-          <section>
-            <h2>Visit</h2>
-            <address>
-              Yari Chowk, Birendranagar
-              <br />
-              Surkhet, Karnali Province, Nepal
-            </address>
-            <p>Call before you come to check opening hours.</p>
-            <a className="text-link" href={MAP}>
-              <Icon name="pin" /> Get directions to Yari Chowk
-            </a>
-          </section>
-        </div>
+          </div>
+        </section>
+
         <EnquiryForm full />
+
+        <section className="visit-us" aria-labelledby="visit-title">
+          <h2 id="visit-title">Visit us</h2>
+          <address>Yari Chowk, Birendranagar, Surkhet, Karnali Province, Nepal</address>
+          <p>Call before you come to check opening hours.</p>
+          <div className="map-frame">
+            <iframe
+              className="map"
+              title="Map of Yari Chowk, Birendranagar, Surkhet"
+              src={MAP_EMBED}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+            <a className="button raised white map-button" href={MAP}>
+              <span className="chip">
+                <Icon name="pin" />
+              </span>
+              Get directions
+            </a>
+          </div>
+        </section>
       </div>
     </>
   )

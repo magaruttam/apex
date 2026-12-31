@@ -1,62 +1,630 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T06:40:09.058704+00:00",
+  "generatedAt": "2026-12-31T07:13:15.366545+00:00",
   "title": "Design System: Apex Computer Institute",
   "extensions": {
     "colorMeta": {
-      "bg": {
+      "paper": {
         "role": "neutral",
-        "displayName": "Near-black"
+        "displayName": "Page White",
+        "purpose": "The page.",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
       },
-      "surface": {
+      "mist": {
         "role": "neutral",
-        "displayName": "Panel"
+        "displayName": "Swoosh Silver",
+        "purpose": "Quiet bands: page titles, languages, FAQ, side panels.",
+        "canonical": "#eef1f4",
+        "tonalRamp": [
+          "#22262b",
+          "#36424e",
+          "#4a5e73",
+          "#607a95",
+          "#8399af",
+          "#a8b8c7",
+          "#cfd6de",
+          "#f1f2f4"
+        ]
+      },
+      "mist-deep": {
+        "role": "neutral",
+        "displayName": "Deep Silver",
+        "purpose": "Picture backgrounds while photos load.",
+        "canonical": "#e1e6eb",
+        "tonalRamp": [
+          "#22262a",
+          "#37424e",
+          "#4b5e71",
+          "#627a93",
+          "#8599ad",
+          "#a9b8c6",
+          "#cfd6dd",
+          "#f1f2f4"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Rule Grey",
+        "purpose": "Dividers and field borders at rest.",
+        "canonical": "#d3dae1",
+        "tonalRamp": [
+          "#22262a",
+          "#38424d",
+          "#4c5e70",
+          "#637a92",
+          "#8699ac",
+          "#aab8c5",
+          "#d0d6dd",
+          "#f1f2f4"
+        ]
+      },
+      "navy": {
+        "role": "primary",
+        "displayName": "School Navy",
+        "purpose": "Headings, labels, monitor bezel, window title bar, footer.",
+        "canonical": "#1b2a4a",
+        "tonalRamp": [
+          "#1c2330",
+          "#28395d",
+          "#324e8a",
+          "#4166b3",
+          "#6a88c8",
+          "#96acd9",
+          "#c6d0e6",
+          "#eff1f6"
+        ]
+      },
+      "navy-soft": {
+        "role": "primary",
+        "displayName": "Soft Navy",
+        "purpose": "Hovered field borders.",
+        "canonical": "#2a3d63",
+        "tonalRamp": [
+          "#1e232f",
+          "#2c3b59",
+          "#385284",
+          "#496aac",
+          "#708bc2",
+          "#9baed4",
+          "#c8d2e4",
+          "#eff1f5"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Reading Ink",
+        "purpose": "Body copy.",
+        "canonical": "#3b4558",
+        "tonalRamp": [
+          "#22252a",
+          "#373f4d",
+          "#4c5971",
+          "#627393",
+          "#8593ad",
+          "#aab3c6",
+          "#cfd4dd",
+          "#f1f2f4"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Quiet Ink",
+        "purpose": "Helper and secondary text.",
+        "canonical": "#5b6577",
+        "tonalRamp": [
+          "#232529",
+          "#3b404a",
+          "#525b6b",
+          "#6a768b",
+          "#8b95a7",
+          "#aeb5c1",
+          "#d2d5db",
+          "#f1f2f3"
+        ]
+      },
+      "logo-red": {
+        "role": "secondary",
+        "displayName": "Logo Red",
+        "purpose": "Decoration and large type only: step numbers, Korean glyphs, nav underline.",
+        "canonical": "#e93a22",
+        "tonalRamp": [
+          "#371915",
+          "#701f14",
+          "#ac2411",
+          "#df2e16",
+          "#ed5a45",
+          "#f28b7d",
+          "#f3c1ba",
+          "#f8eeed"
+        ]
       },
       "action": {
-        "role": "primary",
-        "displayName": "Logo red-orange"
+        "role": "secondary",
+        "displayName": "Signboard Red",
+        "purpose": "Buttons and links. White on it is 5.8:1.",
+        "canonical": "#c22a14",
+        "tonalRamp": [
+          "#371915",
+          "#702014",
+          "#ab2512",
+          "#de3017",
+          "#ec5b46",
+          "#f28c7e",
+          "#f2c1ba",
+          "#f8eeed"
+        ]
       },
-      "link": {
-        "role": "accent",
-        "displayName": "Light red-orange"
+      "action-dark": {
+        "role": "secondary",
+        "displayName": "Deep Signboard Red",
+        "purpose": "Hovered buttons and links.",
+        "canonical": "#9c2010",
+        "tonalRamp": [
+          "#371915",
+          "#701f14",
+          "#ab2312",
+          "#de2e17",
+          "#ec5946",
+          "#f28b7d",
+          "#f2c0ba",
+          "#f8eeed"
+        ]
+      },
+      "yellow": {
+        "role": "tertiary",
+        "displayName": "Signboard Yellow",
+        "purpose": "\"This one, now\": a lit key, the selected class, a hovered F-key.",
+        "canonical": "#ffc93c",
+        "tonalRamp": [
+          "#3b3011",
+          "#7b5b0a",
+          "#bd8800",
+          "#f5b100",
+          "#ffc733",
+          "#ffd770",
+          "#f9e6b4",
+          "#f9f5eb"
+        ]
+      },
+      "yellow-dark": {
+        "role": "tertiary",
+        "displayName": "Yellow Edge",
+        "purpose": "Edge of the selected key.",
+        "canonical": "#c99412",
+        "tonalRamp": [
+          "#382e15",
+          "#715613",
+          "#ad8010",
+          "#e1a514",
+          "#eebd44",
+          "#f3d17c",
+          "#f3e2b9",
+          "#f8f5ec"
+        ]
+      },
+      "good": {
+        "role": "neutral",
+        "displayName": "Tick Green",
+        "purpose": "Ticks, correct typing, formula text.",
+        "canonical": "#17704d",
+        "tonalRamp": [
+          "#183429",
+          "#1d674a",
+          "#209d6c",
+          "#2acb8c",
+          "#56dca7",
+          "#89e7c2",
+          "#bfeddb",
+          "#eef7f3"
+        ]
+      },
+      "bad": {
+        "role": "secondary",
+        "displayName": "Error Red",
+        "purpose": "Error text and invalid borders.",
+        "canonical": "#9c2010",
+        "tonalRamp": [
+          "#371915",
+          "#701f14",
+          "#ab2312",
+          "#de2e17",
+          "#ec5946",
+          "#f28b7d",
+          "#f2c0ba",
+          "#f8eeed"
+        ]
+      },
+      "bad-bg": {
+        "role": "secondary",
+        "displayName": "Error Tint",
+        "purpose": "Wrong letters in the typing task.",
+        "canonical": "#fde3de",
+        "tonalRamp": [
+          "#391a14",
+          "#742010",
+          "#b2260b",
+          "#e7310e",
+          "#f35c3f",
+          "#f78d78",
+          "#f5c1b7",
+          "#f8eeec"
+        ]
+      },
+      "bad-tint": {
+        "role": "secondary",
+        "displayName": "Invalid Field Tint",
+        "purpose": "Background of an invalid field.",
+        "canonical": "#fff7f5",
+        "tonalRamp": [
+          "#3b1a11",
+          "#7b200a",
+          "#bd2600",
+          "#f53100",
+          "#ff5c33",
+          "#ff8d70",
+          "#f9c1b4",
+          "#f9eeeb"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "purpose": "Rules on silver bands; key borders.",
+        "canonical": "#c3ccd5",
+        "tonalRamp": [
+          "#23262a",
+          "#38424c",
+          "#4e5e6f",
+          "#657a90",
+          "#8799ab",
+          "#abb8c4",
+          "#d0d6dc",
+          "#f1f2f3"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field Edge",
+        "purpose": "Input borders.",
+        "canonical": "#aab5c1",
+        "tonalRamp": [
+          "#23262a",
+          "#39424b",
+          "#505e6d",
+          "#677a8e",
+          "#8998a9",
+          "#acb7c3",
+          "#d1d6dc",
+          "#f1f2f3"
+        ]
+      },
+      "key-face": {
+        "role": "neutral",
+        "displayName": "Key Face",
+        "purpose": "Bottom of the light key gradient.",
+        "canonical": "#f2f4f7",
+        "tonalRamp": [
+          "#21252b",
+          "#354050",
+          "#485a75",
+          "#5d7598",
+          "#8194b1",
+          "#a7b4c9",
+          "#ced5de",
+          "#f1f2f4"
+        ]
+      },
+      "key-edge": {
+        "role": "neutral",
+        "displayName": "Key Edge",
+        "purpose": "Travel shadow under light keys.",
+        "canonical": "#aeb9c4",
+        "tonalRamp": [
+          "#23262a",
+          "#39424b",
+          "#505e6d",
+          "#677a8e",
+          "#8999a9",
+          "#acb8c3",
+          "#d1d6dc",
+          "#f1f2f3"
+        ]
+      },
+      "on-navy": {
+        "role": "primary",
+        "displayName": "On Navy",
+        "purpose": "Reading text on navy.",
+        "canonical": "#c5cedb",
+        "tonalRamp": [
+          "#21252b",
+          "#35404f",
+          "#485a74",
+          "#5e7597",
+          "#8195b1",
+          "#a7b5c8",
+          "#ced5de",
+          "#f1f2f4"
+        ]
+      },
+      "on-navy-strong": {
+        "role": "primary",
+        "displayName": "Bright On Navy",
+        "purpose": "Top bar text and Try-it body on navy.",
+        "canonical": "#dfe5ee",
+        "tonalRamp": [
+          "#20252d",
+          "#313f54",
+          "#41597b",
+          "#5573a0",
+          "#7a93b8",
+          "#a2b3cd",
+          "#ccd4e1",
+          "#f0f2f4"
+        ]
+      },
+      "navy-deep": {
+        "role": "primary",
+        "displayName": "Key Shadow Navy",
+        "purpose": "Edges and travel of keys on the navy band.",
+        "canonical": "#0f1a30",
+        "tonalRamp": [
+          "#1b2331",
+          "#253860",
+          "#2d4e90",
+          "#3a65bb",
+          "#6487ce",
+          "#92abdd",
+          "#c4d0e8",
+          "#eff1f6"
+        ]
+      },
+      "navy-key": {
+        "role": "primary",
+        "displayName": "Key Navy",
+        "purpose": "Key faces on the navy band.",
+        "canonical": "#34486f",
+        "tonalRamp": [
+          "#1f242e",
+          "#2e3c57",
+          "#3c5381",
+          "#4e6ca7",
+          "#748dbe",
+          "#9eafd1",
+          "#cad2e3",
+          "#f0f1f5"
+        ]
+      },
+      "navy-rule": {
+        "role": "primary",
+        "displayName": "Footer Rule",
+        "purpose": "The rule above the copyright line.",
+        "canonical": "#33466c",
+        "tonalRamp": [
+          "#1f242e",
+          "#2e3c57",
+          "#3d5380",
+          "#4f6ca6",
+          "#748dbe",
+          "#9eafd1",
+          "#cad2e3",
+          "#f0f1f5"
+        ]
+      },
+      "on-red": {
+        "role": "secondary",
+        "displayName": "On Red",
+        "purpose": "Reading text on the red closing band.",
+        "canonical": "#ffe9e4",
+        "tonalRamp": [
+          "#3b1911",
+          "#7b1f0a",
+          "#bd2300",
+          "#f52d00",
+          "#ff5933",
+          "#ff8b70",
+          "#f9c0b4",
+          "#f9eeeb"
+        ]
+      },
+      "yellow-light": {
+        "role": "tertiary",
+        "displayName": "Yellow Face",
+        "purpose": "Top of the selected key gradient.",
+        "canonical": "#ffd765",
+        "tonalRamp": [
+          "#3b3011",
+          "#7b5d0a",
+          "#bd8c00",
+          "#f5b500",
+          "#ffca33",
+          "#ffda70",
+          "#f9e7b4",
+          "#f9f6eb"
+        ]
+      },
+      "yellow-tint": {
+        "role": "tertiary",
+        "displayName": "Yellow Tint",
+        "purpose": "Message bubbles, spreadsheet input cells and the Lok Sewa note.",
+        "canonical": "#fff8e1",
+        "tonalRamp": [
+          "#3b3111",
+          "#7b600a",
+          "#bd9100",
+          "#f5bc00",
+          "#ffcf33",
+          "#ffde70",
+          "#f9e9b4",
+          "#f9f6eb"
+        ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Page headings"
+        "purpose": "Page headlines (h1)."
+      },
+      "glyphs": {
+        "displayName": "Glyphs",
+        "purpose": "Japanese and Korean glyphs."
+      },
+      "phone": {
+        "displayName": "Phone",
+        "purpose": "The phone number on Contact."
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "Section headings (h2)."
+      },
+      "course-heading": {
+        "displayName": "Course Heading",
+        "purpose": "Course names on the Courses page."
+      },
+      "step-number": {
+        "displayName": "Step Number",
+        "purpose": "Admission step numbers."
+      },
+      "heading-small": {
+        "displayName": "Heading Small",
+        "purpose": "Headings in prose and side columns."
+      },
+      "list-title": {
+        "displayName": "List Title",
+        "purpose": "Course names in the home course list."
+      },
+      "panel-title": {
+        "displayName": "Panel Title",
+        "purpose": "Try-it task titles, enquiry title, also-section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Small headings: steps, contact ways, FAQ-sized titles."
+      },
+      "subheading": {
+        "displayName": "Subheading",
+        "purpose": "h3 default."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Introductory paragraphs."
+      },
+      "large": {
+        "displayName": "Large",
+        "purpose": "Larger reading text: list items, FAQ questions, address."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Reading text"
+        "purpose": "Reading text."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Helper text, notes, footer and top bar."
+      },
+      "hero-display": {
+        "displayName": "Hero Display",
+        "purpose": "The home page headline."
+      },
+      "screen": {
+        "displayName": "Screen",
+        "purpose": "Text on the hero screen."
+      },
+      "pane-title": {
+        "displayName": "Pane Title",
+        "purpose": "Class name in the course window."
+      },
+      "f-key": {
+        "displayName": "F Key",
+        "purpose": "Class names on the F-keys."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "The Sample photo tag (development only)."
+      },
+      "f-num": {
+        "displayName": "F Num",
+        "purpose": "F1–F7 key names."
+      },
+      "key-legend": {
+        "displayName": "Key Legend",
+        "purpose": "Letters on the keyboard (decorative)."
+      },
+      "key-modifier": {
+        "displayName": "Key Modifier",
+        "purpose": "Modifier keys like Shift and Ctrl (decorative)."
       }
     },
     "shadows": [
       {
+        "name": "key-travel",
+        "value": "0 3px 0 #aeb9c4, 0 4px 8px rgb(27 42 74 / 0.06)",
+        "purpose": "Keys and F-keys: the 3px they travel when pressed."
+      },
+      {
+        "name": "monitor",
+        "value": "0 18px 40px rgb(27 42 74 / 0.22)",
+        "purpose": "The hero monitor."
+      },
+      {
+        "name": "window",
+        "value": "0 18px 40px rgb(27 42 74 / 0.1)",
+        "purpose": "The course window."
+      },
+      {
+        "name": "form-lift",
+        "value": "0 12px 32px rgb(27 42 74 / 0.08)",
+        "purpose": "The enquiry form."
+      },
+      {
         "name": "menu",
-        "value": "0 18px 28px -12px rgb(0 0 0 / 0.7)",
-        "purpose": "Open phone menu only"
+        "value": "0 12px 24px rgb(27 42 74 / 0.12)",
+        "purpose": "Open phone menu."
       }
     ],
     "motion": [
       {
-        "name": "ease-out",
-        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Task reveal and arrow nudge"
+        "name": "press",
+        "value": "transform 0.08s, box-shadow 0.08s",
+        "purpose": "Key press, and a key lighting for 140ms as the screen types."
+      },
+      {
+        "name": "typing",
+        "value": "70–160ms per letter, 1.5s hold, 38ms per backspace",
+        "purpose": "The self-typing demo on the hero screen."
+      },
+      {
+        "name": "pane-in",
+        "value": "0.22s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Course window pane change (opacity and 6px rise)."
+      },
+      {
+        "name": "state",
+        "value": "0.12–0.15s",
+        "purpose": "Hover colour changes."
+      },
+      {
+        "name": "disclosure",
+        "value": "transform 0.2s",
+        "purpose": "FAQ chevron."
       }
     ],
     "breakpoints": [
       {
-        "name": "lg",
-        "value": "1080px"
+        "name": "tablet",
+        "value": "960px"
       },
       {
-        "name": "md",
-        "value": "820px"
-      },
-      {
-        "name": "sm",
-        "value": "560px"
+        "name": "phone",
+        "value": "720px"
       }
     ]
   },
@@ -65,31 +633,97 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The main action in a section.",
-      "html": "<button class=\"ds-btn\">Send on WhatsApp</button>",
-      "css": ".ds-btn{min-height:52px;padding:12px 24px;border:0;border-radius:10px;background:#cf3019;color:#fff;font:700 17px Figtree,sans-serif}.ds-btn:hover{background:#a92511}"
+      "description": "The main action: send an enquiry, call, send on WhatsApp.",
+      "html": "<button class=\"ds-btn\">Send an enquiry</button>",
+      "css": ":host{--paper:#fff;--mist:#eef1f4;--line:#d3dae1;--navy:#1b2a4a;--action:#c22a14;--action-dark:#9c2010;--yellow:#ffc93c;--logo-red:#e93a22;font-family:Figtree,system-ui,sans-serif}.ds-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border:2px solid var(--action);border-radius:6px;background:var(--action);color:#fff;font:650 17px Figtree,sans-serif;cursor:pointer;transition:background-color .15s,border-color .15s}.ds-btn:hover{background:var(--action-dark);border-color:var(--action-dark)}.ds-btn:focus-visible{outline:3px solid var(--navy);outline-offset:3px}.ds-btn:active{background:var(--action-dark)}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "The second action beside a primary button.",
+      "html": "<button class=\"ds-btn-outline\">WhatsApp us</button>",
+      "css": ":host{--paper:#fff;--mist:#eef1f4;--line:#d3dae1;--navy:#1b2a4a;--action:#c22a14;--action-dark:#9c2010;--yellow:#ffc93c;--logo-red:#e93a22;font-family:Figtree,system-ui,sans-serif}.ds-btn-outline{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid var(--navy);border-radius:6px;background:transparent;color:var(--navy);font:650 17px Figtree,sans-serif;cursor:pointer;transition:background-color .15s,color .15s}.ds-btn-outline:hover{background:var(--navy);color:#fff}.ds-btn-outline:focus-visible{outline:3px solid var(--navy);outline-offset:3px}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "",
+      "description": "Enquiry form field with visible label and inline error.",
+      "html": "<label class=\"ds-field\"><span>Your name</span><input class=\"ds-input\"></label>",
+      "css": ":host{--paper:#fff;--mist:#eef1f4;--line:#d3dae1;--navy:#1b2a4a;--action:#c22a14;--action-dark:#9c2010;--yellow:#ffc93c;--logo-red:#e93a22;font-family:Figtree,system-ui,sans-serif}.ds-field{display:grid;gap:6px;max-width:360px;color:var(--navy);font:600 17px Figtree,sans-serif}.ds-input{min-height:48px;padding:10px 14px;border:1.5px solid #aab5c1;border-radius:6px;background:#fff;color:var(--navy);font:400 17px Figtree,sans-serif}.ds-input:hover{border-color:#2a3d63}.ds-input:focus-visible{outline:3px solid var(--navy);outline-offset:3px}.ds-input[aria-invalid]{border-color:#9c2010;background:#fff7f5}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Header links with a logo-red underline on the current page.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Courses</a><a href=\"#\">About</a><a href=\"#\">Contact</a></nav>",
+      "css": ":host{--paper:#fff;--mist:#eef1f4;--line:#d3dae1;--navy:#1b2a4a;--action:#c22a14;--action-dark:#9c2010;--yellow:#ffc93c;--logo-red:#e93a22;font-family:Figtree,system-ui,sans-serif}.ds-nav{display:flex;gap:4px}.ds-nav a{padding:12px 14px;color:var(--navy);font:550 17px Figtree,sans-serif;text-decoration:none}.ds-nav a:hover{color:var(--action)}.ds-nav a[aria-current]{box-shadow:inset 0 -3px 0 var(--logo-red)}.ds-nav a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}"
+    },
+    {
+      "name": "Keyboard Key",
+      "kind": "custom",
+      "refersTo": "key",
+      "description": "Signature: a decorative key that lights yellow and presses 3px while the screen types or when tapped.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-kb\">a</span><span class=\"ds-kb lit\">s</span><span class=\"ds-kb mod\">Shift</span></div>",
+      "css": ":host{--paper:#fff;--mist:#eef1f4;--line:#d3dae1;--navy:#1b2a4a;--action:#c22a14;--yellow:#ffc93c;--muted:#5b6577;font-family:Figtree,system-ui,sans-serif}.ds-row{display:flex;gap:5px;width:260px}.ds-kb{flex:1;display:flex;align-items:center;justify-content:center;height:44px;border:1px solid #c3ccd5;border-radius:8px;background:linear-gradient(#fff,#f2f4f7);box-shadow:0 3px 0 #aeb9c4;color:var(--navy);font:600 15px Figtree,sans-serif;transition:transform .08s,box-shadow .08s}.ds-kb.mod{flex:2;justify-content:flex-start;padding-left:8px;color:var(--muted);font-size:12px}.ds-kb.lit,.ds-kb:active{transform:translateY(3px);box-shadow:none;background:var(--yellow);border-color:#c99412}"
+    },
+    {
+      "name": "F-Key",
+      "kind": "chip",
+      "refersTo": "key",
+      "description": "A function key that links to one class in the course window.",
+      "html": "<a class=\"ds-fk\" href=\"#\"><span>F4</span>Tally Accounting</a>",
+      "css": ":host{--paper:#fff;--mist:#eef1f4;--line:#d3dae1;--navy:#1b2a4a;--action:#c22a14;--yellow:#ffc93c;--muted:#5b6577;font-family:Figtree,system-ui,sans-serif}.ds-fk{display:flex;flex-direction:column;justify-content:space-between;gap:4px;width:104px;min-height:60px;padding:6px 8px 8px;border:1px solid #c3ccd5;border-radius:8px;background:linear-gradient(#fff,#f2f4f7);box-shadow:0 3px 0 #aeb9c4;color:var(--navy);font:650 13px/1.15 Figtree,sans-serif;text-decoration:none}.ds-fk span{color:var(--muted);font-size:11px}.ds-fk:hover{background:linear-gradient(#ffd765,var(--yellow));border-color:#c99412;box-shadow:0 3px 0 #c99412}.ds-fk:focus-visible{outline:3px solid var(--navy);outline-offset:3px}.ds-fk:active{transform:translateY(3px);box-shadow:none}"
+    },
+    {
+      "name": "Course Window Tab",
+      "kind": "nav",
+      "refersTo": "window-tab-selected",
+      "description": "A class in the course window side list; the selected one is yellow.",
+      "html": "<div class=\"ds-side\"><button aria-selected=\"true\">Office Package</button><button>Typing</button></div>",
+      "css": ":host{--paper:#fff;--mist:#eef1f4;--line:#d3dae1;--navy:#1b2a4a;--action:#c22a14;--yellow:#ffc93c;--muted:#5b6577;font-family:Figtree,system-ui,sans-serif}.ds-side{display:grid;gap:2px;width:220px;padding:12px;background:#f7f8fa}.ds-side button{min-height:44px;padding:0 12px;border:0;border-radius:6px;background:transparent;color:var(--navy);font:600 17px Figtree,sans-serif;text-align:left;cursor:pointer}.ds-side button:hover{background:var(--mist)}.ds-side button[aria-selected=true]{background:var(--yellow);box-shadow:inset 0 -2px 0 #c99412}.ds-side button:focus-visible{outline:3px solid var(--navy);outline-offset:3px}"
+    },
+    {
+      "name": "Message Bubble",
+      "kind": "card",
+      "refersTo": "",
+      "description": "The live preview of the WhatsApp message the form will send.",
+      "html": "<div class=\"ds-msg\"><p>Hello Apex Computer Institute, I would like to ask about a class.</p></div>",
+      "css": ":host{--paper:#fff;--mist:#eef1f4;--line:#d3dae1;--navy:#1b2a4a;--action:#c22a14;--yellow:#ffc93c;--muted:#5b6577;font-family:Figtree,system-ui,sans-serif}.ds-msg{max-width:320px;padding:16px;background:#fff}.ds-msg p{margin:0;padding:12px 16px;border-radius:10px 10px 2px 10px;background:#fff8e1;color:var(--navy);font:400 17px/1.5 Figtree,sans-serif}"
+    },
+    {
+      "name": "Gallery Filter",
+      "kind": "chip",
+      "refersTo": "",
+      "description": "Category filter on the Gallery page, with a count; the selected one is yellow.",
+      "html": "<div class=\"ds-f\"><button aria-pressed=\"true\">All photos <span>10</span></button><button aria-pressed=\"false\">Typing <span>2</span></button></div>",
+      "css": ":host{--navy:#1b2a4a;--yellow:#ffc93c;--muted:#5b6577;font-family:Figtree,system-ui,sans-serif}.ds-f{display:flex;gap:8px}.ds-f button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid #c3ccd5;border-radius:6px;background:#fff;color:var(--navy);font:600 17px Figtree,sans-serif;cursor:pointer}.ds-f button:hover{border-color:var(--navy)}.ds-f button[aria-pressed=true]{background:var(--yellow);border-color:#c99412}.ds-f span{color:var(--muted);font-size:15px}.ds-f [aria-pressed=true] span{color:var(--navy)}.ds-f button:focus-visible{outline:3px solid var(--navy);outline-offset:3px}"
     }
   ],
   "narrative": {
-    "northStar": "The clear institute",
-    "overview": "The user chose the category standard on purpose. Keep it familiar.",
-    "keyCharacteristics": [
-      "Near-black page",
-      "Red-orange actions",
-      "Plain words",
-      "Working course samples"
-    ],
+    "northStar": "",
+    "overview": "A real computer institute at Yari Chowk, Birendranagar, not a tech startup. The site should feel local, clear and alive to students and parents, most of them on phones.\n\nHistory: an earlier dark design with a glowing hero, then a first light redesign built from a standard landing-page template, were both judged by the user to look AI-generated (31 December 2026). The user chose this direction: the site is built from the objects of a computer lab.\n\nSpend boldness in one place: **the keyboard**. The hero is a screen and keyboard that type by themselves until the visitor takes over, and the courses live in one window, like a program. Everything around them stays quiet.",
+    "keyCharacteristics": [],
     "rules": [],
     "dos": [
-      "Do say \"call for current fees\" where a fact is not confirmed."
+      "Do say \"call for current fees\" where a fact is not confirmed.",
+      "Do keep call, WhatsApp and directions one tap away on every page.",
+      "Do give every gallery photo a thumbnail in `public/images/thumbs/` with the same file name.",
+      "Do replace every photo marked `sample: true` with a real photo of Apex before launch. The samples are free Unsplash photos the user asked for so the design could be judged."
     ],
     "donts": [
-      "Don't add stock photos of other people's classrooms."
+      "Don't present a stock photo as Apex: keep alt text neutral and never use stock for the building, signboard or street.",
+      "Don't bring back glows, beams, stars or a dark hero.",
+      "Don't turn sections back into identical card grids, or put cards inside cards.",
+      "Don't draw a fake blinking cursor; the screen uses a real text field.",
+      "Don't state certificates, affiliations, results or batch sizes until PRODUCT.md records them."
     ]
   },
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "415fd53d5e40d0def298e51f7935020a40993f5c22cd3ba319369dd3f994ac6a"
+    "digest": "9ba3208396d3eb1bacd3e92eec01f79d143844eccf1234cfc21f71669e46b94a"
   }
 }

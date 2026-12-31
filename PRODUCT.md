@@ -36,11 +36,11 @@ The site leads to a conversation with the institute; admission itself is not com
 
 **Programmes offered**
 
-- Computer (leads the site): Basic Computer & Office Package; Nepali & English Typing; Lok Sewa Computer Operator Preparation; Computerized Accounting (Tally, with Nepal's 13% VAT and TDS); Graphic Design
+- Computer (leads the site): Basic Computer & Office Package; Nepali & English Typing; Lok Sewa Computer Operator Preparation; Computerized Accounting (Tally, with Nepal's 13% VAT and TDS)
 - Language: Japanese and Korean
 - Tuition for Class 10, 11 and 12: Mathematics, Science, Accounts, Economics
 
-Not taught, so never list: web design, programming, hardware and networking.
+Not taught, so never list: graphic design, web design, programming, hardware and networking.
 
 **Contact**
 

@@ -1,100 +1,133 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { CourseWindow } from '../components/CourseWindow.tsx'
 import { EnquiryForm } from '../components/EnquiryForm.tsx'
-import { HeroLight } from '../components/HeroLight.tsx'
+import { Reviews } from '../components/Proof.tsx'
+import { HeroKeyboard } from '../components/HeroKeyboard.tsx'
 import { Icon } from '../components/Icons.tsx'
-import { TryIt } from '../components/TryIt.tsx'
-import { COURSES, PHONE, SUBJECTS, TEL } from '../data.ts'
+import { Picture } from '../components/Layout.tsx'
+import { MessagePreview } from '../components/MessagePreview.tsx'
+import { RollingWord } from '../components/RollingWord.tsx'
+import { MAP, PHONE, PHOTOS, TEL, WHATSAPP } from '../data.ts'
+
+const GREETING = 'Hello Apex Computer Institute, I would like to ask about a class.'
+
+// The classes the hero headline rolls through, in order.
+const TOPICS = ['Computer', 'Typing', 'Lok Sewa', 'Tally', 'Japanese', 'Korean', 'Tuition']
 
 export default function Home() {
+  const [draft, setDraft] = useState(GREETING)
+  const [topic, setTopic] = useState(TOPICS[0])
+  // Once the visitor types on the screen, the headline follows them instead of its own clock.
+  const [typed, setTyped] = useState(false)
+  const hero = useRef<HTMLElement>(null)
+  const follow = useCallback((t: string) => {
+    setTyped(true)
+    setTopic(t)
+  }, [])
+
+  // The headline names a new class every 1.8s while the hero is on screen.
+  useEffect(() => {
+    if (typed || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let visible = true
+    const watch = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting))
+    if (hero.current) watch.observe(hero.current)
+    const timer = setInterval(() => {
+      if (visible && !document.hidden)
+        setTopic((t) => TOPICS[(TOPICS.indexOf(t) + 1) % TOPICS.length])
+    }, 1800)
+    return () => {
+      clearInterval(timer)
+      watch.disconnect()
+    }
+  }, [typed])
   return (
     <>
-      <section className="hero">
-        <HeroLight />
-        <div className="wrap hero-copy">
-          <h1>Learn practical computer skills in Surkhet</h1>
-          <p>
-            Office package, typing, Lok Sewa preparation, Tally and graphic design at Yari{'\u00a0'}Chowk,
-            Birendranagar. Beginners are welcome.
+      <section className="hero" ref={hero}>
+        <div className="wrap hero-grid">
+          <div className="hero-copy">
+            {/* The red word follows the screen beside it; screen readers get one steady heading. */}
+            <h1 className="hero-title">
+              <span className="sr-only">
+                Computer, typing, Lok Sewa, Tally, Japanese, Korean and tuition classes at Apex
+                Computer Institute, Surkhet
+              </span>
+              <span aria-hidden="true">
+                <RollingWord word={topic} />
+                classes at Apex
+              </span>
+            </h1>
+            <p className="hero-lede">
+              Computer courses, Japanese and Korean, and Class 10–12 tuition at Yari Chowk,
+              Birendranagar, Surkhet. Beginners are welcome.
+            </p>
+            <div className="actions">
+              <a className="button" href="#enquire">
+                Send an enquiry
+              </a>
+              <a className="button outline" href={WHATSAPP}>
+                <Icon name="chat" />
+                WhatsApp us
+              </a>
+            </div>
+          </div>
+          <HeroKeyboard onTopic={follow} />
+        </div>
+      </section>
+
+      <section className="classes" aria-labelledby="classes-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="classes-title">Find your class</h2>
+            <p>
+              Pick a class to see what you will learn. Each computer course has a one-minute task
+              you can try here.
+            </p>
+          </div>
+          <CourseWindow />
+        </div>
+      </section>
+
+      <Reviews />
+
+      <section className="wrap visit" aria-labelledby="visit-title">
+        <div className="visit-photos">
+          <Picture photo={PHOTOS.lab} className="vp-main" />
+          <Picture photo={PHOTOS.teacher} className="vp-a" />
+          <Picture photo={PHOTOS.typing} className="vp-b" />
+        </div>
+        <div className="visit-copy">
+          <h2 id="visit-title">Come and see a class</h2>
+          <p className="lede">
+            The institute is at Yari Chowk, Birendranagar, Surkhet. Call before you come to check
+            opening hours, current fees and class times.
           </p>
           <div className="actions">
-            <a className="button" href="#enquire">
-              Send an enquiry
+            <a className="button" href={TEL}>
+              <Icon name="phone" />
+              Call {PHONE}
             </a>
-            <a className="button outline" href="/courses/">
-              View courses
+            <a className="button outline" href={MAP}>
+              <Icon name="pin" />
+              Get directions
             </a>
           </div>
-          <p className="hero-more">
-            We also teach <a href="/courses/#languages">Japanese and Korean</a> and{' '}
-            <a href="/courses/#tuition">Class 10–12 tuition</a>.
-          </p>
+          <a className="text-link visit-gallery" href="/gallery/">
+            See more photos in the gallery
+          </a>
         </div>
       </section>
 
-      <section className="wrap courses" aria-labelledby="courses-title">
-        <h2 id="courses-title">Computer courses</h2>
-        <div className="course-grid">
-          {COURSES.map((c, i) => (
-            <a key={c.id} className={i === 0 ? 'card lead' : 'card'} href={`/courses/#${c.id}`}>
-              <h3>{i === 0 ? c.name : c.short}</h3>
-              <p>{c.summary}</p>
-              <span className="text-link">
-                View course <Icon name="arrow" />
-              </span>
-            </a>
-          ))}
-          <div className="advice">
-            <h3>Not sure which to choose?</h3>
-            <p>Tell us what you want to do and we will help you pick.</p>
-            <a className="text-link" href={TEL}>
-              <Icon name="phone" /> Call {PHONE}
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="enquire" id="enquire">
+      <section className="enquire" id="enquire" aria-labelledby="enquire-title">
         <div className="wrap enquire-row">
-          <div>
-            <h2>Tell us what you want to learn</h2>
+          <div className="enquire-copy">
+            <h2 id="enquire-title">Tell us what you want to learn</h2>
             <p className="lede">
-              Send your name, phone number and course. We will tell you the current fee and which
-              class times have seats.
+              Fill in the form and WhatsApp opens with your message ready. We will reply with the
+              current fee and which class times have seats.
             </p>
-            <p>
-              Prefer to talk? <a href={TEL}>Call {PHONE}</a>.
-            </p>
+            <MessagePreview text={draft} />
           </div>
-          <EnquiryForm />
-        </div>
-      </section>
-
-      <TryIt />
-
-      <section className="wrap also" aria-labelledby="also-title">
-        <h2 id="also-title">Languages and school tuition, at the same institute</h2>
-        <div className="also-grid">
-          <a className="language" href="/courses/#languages">
-            <span className="glyphs" aria-hidden="true">
-              <span lang="ja">日本語</span>
-              <span lang="ko">한국어</span>
-            </span>
-            <h3>Japanese and Korean</h3>
-            <p>Study either language at Yari Chowk. Ask us which classes are running now.</p>
-            <span className="text-link">
-              View language classes <Icon name="arrow" />
-            </span>
-          </a>
-          <a className="tuition" href="/courses/#tuition">
-            <h3>Tuition for Class 10, 11 and 12</h3>
-            <ul>
-              {SUBJECTS.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
-            <span className="text-link">
-              View tuition <Icon name="arrow" />
-            </span>
-          </a>
+          <EnquiryForm onDraft={setDraft} />
         </div>
       </section>
     </>

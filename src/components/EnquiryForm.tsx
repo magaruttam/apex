@@ -8,7 +8,8 @@ function validate(data: FormData): Errors {
   const errors: Errors = {}
   if (!String(data.get('name')).trim()) errors.name = 'Enter your name.'
   const digits = String(data.get('phone')).replace(/[\s\-()+]/g, '')
-  if (!/^\d{7,15}$/.test(digits)) errors.phone = 'Enter a phone number we can call, like 98XXXXXXXX.'
+  if (!/^\d{7,15}$/.test(digits))
+    errors.phone = 'Enter a phone number we can call, like 98XXXXXXXX.'
   if (!data.get('course')) errors.course = 'Choose a course, or pick “Not sure yet”.'
   return errors
 }
@@ -30,7 +31,14 @@ function message(data: FormData) {
     .join('\n')
 }
 
-export function EnquiryForm({ full = false }: { full?: boolean }) {
+export function EnquiryForm({
+  full = false,
+  onDraft,
+}: {
+  full?: boolean
+  /** Called with the WhatsApp message as it stands, whenever a field changes. */
+  onDraft?: (text: string) => void
+}) {
   const id = useId()
   const form = useRef<HTMLFormElement>(null)
   const [errors, setErrors] = useState<Errors>({})
@@ -67,8 +75,17 @@ export function EnquiryForm({ full = false }: { full?: boolean }) {
     )
 
   return (
-    <form ref={form} className="enquiry" onSubmit={submit} noValidate>
-      <h2>Send an enquiry</h2>
+    <form
+      ref={form}
+      className="enquiry"
+      onSubmit={submit}
+      onInput={(e) => onDraft?.(message(new FormData(e.currentTarget)))}
+      noValidate
+    >
+      <div className="enquiry-head">
+        <h2>Send an enquiry</h2>
+        {full && <p>Fill this in and we reply on WhatsApp.</p>}
+      </div>
       <div className="field">
         <label htmlFor={`${id}-name`}>Your name</label>
         <input {...field('name')} autoComplete="name" />
@@ -79,22 +96,24 @@ export function EnquiryForm({ full = false }: { full?: boolean }) {
         <input {...field('phone')} type="tel" autoComplete="tel" />
         {error('phone')}
       </div>
-      <div className="field">
-        <label htmlFor={`${id}-course`}>Course</label>
-        <select {...field('course')} defaultValue="">
-          <option value="" disabled>
-            Choose a course
-          </option>
-          {ENQUIRY_OPTIONS.map((option) => (
-            <option key={option}>{option}</option>
-          ))}
-        </select>
-        {error('course')}
-      </div>
-      {full && (
-        <>
+      <div className={full ? 'field-pair' : 'contents'}>
+        <div className="field">
+          <label htmlFor={`${id}-course`}>Course</label>
+          <select {...field('course')} defaultValue="">
+            <option value="" disabled>
+              Choose a course
+            </option>
+            {ENQUIRY_OPTIONS.map((option) => (
+              <option key={option}>{option}</option>
+            ))}
+          </select>
+          {error('course')}
+        </div>
+        {full && (
           <div className="field">
-            <label htmlFor={`${id}-time`}>Time that suits you (optional)</label>
+            <label htmlFor={`${id}-time`}>
+              Best time <span className="optional">(optional)</span>
+            </label>
             <select id={`${id}-time`} name="time" defaultValue="">
               <option value="">Any time</option>
               <option>Morning</option>
@@ -102,15 +121,26 @@ export function EnquiryForm({ full = false }: { full?: boolean }) {
               <option>Evening</option>
             </select>
           </div>
-          <div className="field">
-            <label htmlFor={`${id}-message`}>Your question (optional)</label>
-            <textarea id={`${id}-message`} name="message" rows={4} maxLength={800} />
-          </div>
-        </>
+        )}
+      </div>
+      {full && (
+        <div className="field">
+          <label htmlFor={`${id}-message`}>
+            Your question <span className="optional">(optional)</span>
+          </label>
+          <textarea id={`${id}-message`} name="message" rows={3} maxLength={800} />
+        </div>
       )}
-      <button type="submit" className="button">
-        <Icon name="chat" />
+      <button type="submit" className={full ? 'button raised' : 'button'}>
+        {full ? (
+          <span className="chip">
+            <Icon name="chat" />
+          </span>
+        ) : (
+          <Icon name="chat" />
+        )}
         Send on WhatsApp
+        {full && <Icon name="arrow" />}
       </button>
       <p className="form-note" role="status">
         {link ? (

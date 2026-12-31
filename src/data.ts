@@ -6,7 +6,7 @@ export const ADDRESS = 'Yari Chowk, Birendranagar, Surkhet'
 export const MAP =
   'https://www.google.com/maps/search/?api=1&query=Yari+Chowk+Birendranagar+Surkhet+Nepal'
 
-export type CourseId = 'office' | 'typing' | 'lok-sewa' | 'tally' | 'design'
+export type CourseId = 'office' | 'typing' | 'lok-sewa' | 'tally'
 
 export interface Course {
   id: CourseId
@@ -92,22 +92,6 @@ export const COURSES: Course[] = [
       'Accounting in Excel',
     ],
   },
-  {
-    id: 'design',
-    name: 'Graphic Design',
-    short: 'Graphic Design',
-    summary: 'Make posters, banners, logos and social media posts.',
-    description: 'Create posters, banners, logos and social media designs.',
-    who: 'Creative students, shop owners, and people who want design or printing press work.',
-    topics: [
-      'Colour, layout and fonts',
-      'Adobe Photoshop and photo editing',
-      'Vector drawing for logos',
-      'Canva',
-      'Print and social media sizes',
-      'Portfolio project',
-    ],
-  },
 ]
 
 export const SUBJECTS = ['Mathematics', 'Science', 'Accounts', 'Economics']
@@ -121,3 +105,168 @@ export const ENQUIRY_OPTIONS = [
   'Class 12 tuition',
   'Not sure yet, please advise me',
 ]
+
+export interface Photo {
+  src: string
+  alt: string
+  /** A free stock photo standing in for a real one. Every sample must be replaced before launch. */
+  sample?: boolean
+}
+
+// TEMPORARY: free Unsplash photos so the design can be judged. They do not show Apex and must
+// be replaced with real photos of the institute before the site goes live (see PRODUCT.md).
+// To swap one, put the real photo in public/images/, change its src, write a true alt text
+// and remove `sample: true`.
+export const PHOTOS = {
+  lab: {
+    src: '/images/sample-lab.jpg',
+    alt: 'Students working at computers in a computer lab',
+    sample: true,
+  },
+  teacher: {
+    src: '/images/sample-teacher.jpg',
+    alt: 'A teacher helping a student at a laptop',
+    sample: true,
+  },
+  typing: { src: '/images/sample-typing.jpg', alt: 'Hands typing on a keyboard', sample: true },
+  learners: {
+    src: '/images/sample-learners.jpg',
+    alt: 'Adult learners working together at laptops',
+    sample: true,
+  },
+  tuition: {
+    src: '/images/sample-tuition.jpg',
+    alt: 'A tutor helping a student with maths at a desk',
+    sample: true,
+  },
+  language: {
+    src: '/images/sample-language.jpg',
+    alt: 'A teacher with two students at a computer',
+    sample: true,
+  },
+} satisfies Record<string, Photo>
+
+// A map search for the area, not an exact pin: replace once the map listing is confirmed.
+export const MAP_EMBED =
+  'https://maps.google.com/maps?q=Yari+Chowk,+Birendranagar,+Surkhet,+Nepal&z=16&output=embed'
+
+export type GalleryCategory = 'computer' | 'typing' | 'language' | 'tuition'
+
+export const GALLERY_CATEGORIES: Record<GalleryCategory, string> = {
+  computer: 'Computer classes',
+  typing: 'Typing',
+  language: 'Languages',
+  tuition: 'Tuition',
+}
+
+export interface GalleryItem {
+  /** File name in public/images (full size) and public/images/thumbs (small). */
+  file: string
+  width: number
+  height: number
+  alt: string
+  category: GalleryCategory
+  /** TEMPORARY: a free stock photo. Replace with a real photo of Apex before launch. */
+  sample?: boolean
+}
+
+// To add a real photo: put it in public/images/ and a copy about 640px wide in
+// public/images/thumbs/ with the same name, then add a line here. Remove the samples.
+export const GALLERY: GalleryItem[] = [
+  {
+    file: 'sample-lab.jpg',
+    width: 1600,
+    height: 1067,
+    alt: 'Students working at computers in a computer lab',
+    category: 'computer',
+    sample: true,
+  },
+  {
+    file: 'sample-typing.jpg',
+    width: 900,
+    height: 1599,
+    alt: 'Hands typing on a keyboard',
+    category: 'typing',
+    sample: true,
+  },
+  {
+    file: 'sample-teacher.jpg',
+    width: 1400,
+    height: 933,
+    alt: 'A teacher helping a student at a laptop',
+    category: 'computer',
+    sample: true,
+  },
+  {
+    file: 'sample-language.jpg',
+    width: 1400,
+    height: 1050,
+    alt: 'A teacher with two students at a computer',
+    category: 'language',
+    sample: true,
+  },
+  {
+    file: 'sample-tuition.jpg',
+    width: 1400,
+    height: 787,
+    alt: 'A tutor helping a student with maths at a desk',
+    category: 'tuition',
+    sample: true,
+  },
+  {
+    file: 'sample-learners.jpg',
+    width: 1400,
+    height: 936,
+    alt: 'Adult learners working together at laptops',
+    category: 'computer',
+    sample: true,
+  },
+  {
+    file: 'sample-keys.jpg',
+    width: 900,
+    height: 1348,
+    alt: 'Fingers on a white keyboard',
+    category: 'typing',
+    sample: true,
+  },
+  {
+    file: 'sample-tutoring.jpg',
+    width: 1400,
+    height: 933,
+    alt: 'A tutor and a student working through a notebook',
+    category: 'tuition',
+    sample: true,
+  },
+  {
+    file: 'sample-class.jpg',
+    width: 1400,
+    height: 934,
+    alt: 'Learners at computers in a classroom',
+    category: 'computer',
+    sample: true,
+  },
+  {
+    file: 'sample-young.jpg',
+    width: 1400,
+    height: 933,
+    alt: 'Two young students looking at a computer screen',
+    category: 'computer',
+    sample: true,
+  },
+]
+
+/*
+ * Student reviews. EMPTY until Apex supplies real ones: never fill this with guesses. The homepage
+ * reviews appear by themselves once it is filled in; while it is empty, development builds show
+ * where they will go and the live site shows nothing.
+ */
+export interface Review {
+  name: string
+  course: string
+  quote: string
+  /** A real result, if the student agrees: "Passed the Lok Sewa computer operator exam". */
+  result?: string
+}
+
+// Real students only, with their permission to show their name and words.
+export const REVIEWS: Review[] = []

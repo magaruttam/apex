@@ -1,6 +1,5 @@
 import { useRef, useState } from 'react'
-import { COURSES, type CourseId } from '../data.ts'
-import { Icon } from './Icons.tsx'
+import type { CourseId } from '../data.ts'
 
 function OfficeTask() {
   const [marks, setMarks] = useState(['72', '65', '81'])
@@ -124,6 +123,7 @@ function LokSewaTask() {
   const [picked, setPicked] = useState('')
   return (
     <div>
+      <h3>Answer a Lok Sewa practice question</h3>
       <fieldset className="quiz">
         <legend>Which shortcut saves a document in MS Word?</legend>
         {ANSWERS.map((answer) => (
@@ -181,136 +181,9 @@ function TallyTask() {
   )
 }
 
-const SCHEMES = [
-  { name: 'Red and yellow', bg: '#d9341d', ink: '#fff', cup: '#ffd04a' },
-  { name: 'Green and cream', bg: '#0d5c46', ink: '#fff3cf', cup: '#f2a541' },
-  { name: 'Yellow and navy', bg: '#ffc93c', ink: '#14234a', cup: '#d9341d' },
-]
-
-function DesignTask() {
-  const [index, setIndex] = useState(0)
-  const [big, setBig] = useState(true)
-  const { bg, ink, cup } = SCHEMES[index]
-  return (
-    <div className="design-task">
-      <div>
-        <h3>Design a tea shop poster</h3>
-        <p>Change the colours and the heading size. Which version can you read from far away?</p>
-        <fieldset className="choices">
-          <legend>Colours</legend>
-          {SCHEMES.map((s, i) => (
-            <label key={s.name}>
-              <input
-                type="radio"
-                name="scheme"
-                checked={i === index}
-                onChange={() => setIndex(i)}
-              />
-              {s.name}
-            </label>
-          ))}
-        </fieldset>
-        <label className="toggle">
-          <input type="checkbox" checked={big} onChange={(e) => setBig(e.target.checked)} />
-          Large heading
-        </label>
-      </div>
-      <svg
-        className="poster"
-        viewBox="0 0 300 400"
-        role="img"
-        aria-label={`Sample tea shop poster in ${SCHEMES[index].name.toLowerCase()}`}
-      >
-        <rect width="300" height="400" fill={bg} />
-        <text x="24" y={big ? 84 : 52} fill={ink} fontWeight="800" fontSize={big ? 72 : 28}>
-          Hot tea
-        </text>
-        <text x="24" y={big ? 118 : 78} fill={ink} fontWeight="600" fontSize="20">
-          Fresh every morning
-        </text>
-        <g fill="none" stroke={ink} strokeWidth="7" strokeLinecap="round">
-          <path d="M112 202q-14-18 0-34t0-32M150 202q-14-18 0-34t0-32M188 202q-14-18 0-34t0-32" />
-          <path d="M218 250h18a28 28 0 0 1 0 56h-28" strokeWidth="14" />
-        </g>
-        <path d="M78 222h144l-14 112a22 22 0 0 1-22 19h-72a22 22 0 0 1-22-19Z" fill={cup} />
-        <ellipse cx="150" cy="222" rx="72" ry="13" fill={ink} />
-        <ellipse cx="150" cy="223" rx="60" ry="8" fill="#8a4a1f" />
-        <rect x="52" y="362" width="196" height="9" rx="4.500" fill={ink} />
-      </svg>
-    </div>
-  )
-}
-
-const TASKS: Record<CourseId, () => React.ReactNode> = {
+export const TASKS: Record<CourseId, () => React.ReactNode> = {
   office: OfficeTask,
   typing: TypingTask,
   'lok-sewa': LokSewaTask,
   tally: TallyTask,
-  design: DesignTask,
-}
-
-export function TryIt() {
-  const [active, setActive] = useState(0)
-  const tabs = useRef<(HTMLButtonElement | null)[]>([])
-  const course = COURSES[active]
-  const Task = TASKS[course.id]
-
-  function onKeyDown(event: React.KeyboardEvent) {
-    const last = COURSES.length - 1
-    const next = {
-      ArrowRight: active === last ? 0 : active + 1,
-      ArrowLeft: active === 0 ? last : active - 1,
-      Home: 0,
-      End: last,
-    }[event.key]
-    if (next === undefined) return
-    event.preventDefault()
-    setActive(next)
-    tabs.current[next]?.focus()
-  }
-
-  return (
-    <section className="try">
-      <div className="wrap">
-        <h2>Try a small piece of each course</h2>
-        <p className="lede">Five one-minute tasks, made for this page. Nothing is saved.</p>
-        <div className="tabs" role="tablist" aria-label="Courses to try" onKeyDown={onKeyDown}>
-          {COURSES.map((c, i) => (
-            <button
-              key={c.id}
-              ref={(el) => {
-                tabs.current[i] = el
-              }}
-              type="button"
-              role="tab"
-              id={`tab-${c.id}`}
-              aria-controls="try-panel"
-              aria-selected={i === active}
-              tabIndex={i === active ? 0 : -1}
-              onClick={() => setActive(i)}
-            >
-              {c.short}
-            </button>
-          ))}
-        </div>
-        <div
-          className="try-panel"
-          id="try-panel"
-          role="tabpanel"
-          aria-labelledby={`tab-${course.id}`}
-        >
-          <div className="task" key={course.id}>
-            <Task />
-          </div>
-          <div className="try-about">
-            <h3>{course.name}</h3>
-            <p>{course.description}</p>
-            <a className="text-link" href={`/courses/#${course.id}`}>
-              See what the course covers <Icon name="arrow" />
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
 }
