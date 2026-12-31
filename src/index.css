@@ -125,7 +125,9 @@ h3 {
   font-weight: 650;
   letter-spacing: -0.01em;
 }
-p {
+p,
+li,
+dd {
   text-wrap: pretty;
 }
 a {
@@ -180,8 +182,11 @@ ol {
   stroke-linejoin: round;
 }
 
-/* Buttons and links */
+/* Buttons and links. Every button is a key, like the Desk keyboard: a solid edge under it
+   (--edge) that it sinks onto while pressed. Primary is red on a darker red edge; outline is a
+   white key that fills with navy from the bottom on hover. */
 .button {
+  --edge: var(--action-dark);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -195,13 +200,16 @@ ol {
   font-weight: 650;
   text-decoration: none;
   cursor: pointer;
+  box-shadow: 0 3px 0 var(--edge);
   transition:
     background-color 0.15s,
     border-color 0.15s,
     color 0.15s,
-    transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow 0.1s,
+    transform 0.1s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .button:hover {
+  --edge: #7a180b;
   border-color: var(--action-dark);
   background: var(--action-dark);
   color: #fff;
@@ -210,8 +218,9 @@ ol {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-color: var(--navy);
-  background: transparent;
+  --edge: var(--key-edge);
+  border: 1px solid var(--key-edge);
+  background: var(--surface);
   color: var(--navy);
 }
 /* Outline buttons fill with navy from the bottom edge on hover. */
@@ -226,23 +235,28 @@ ol {
   transition: transform 260ms var(--ease-out);
 }
 .button.outline:hover {
-  background: transparent;
+  --edge: var(--navy-deep);
+  border-color: var(--navy);
+  background: var(--surface);
   color: #fff;
 }
 .button.outline:hover::before {
   transform: none;
 }
 .button.light {
+  --edge: var(--key-edge);
   border-color: #fff;
   background: #fff;
   color: var(--navy);
 }
 .button.light:hover {
+  --edge: var(--yellow-dark);
   border-color: var(--yellow);
   background: var(--yellow);
   color: var(--navy);
 }
 .button.ghost {
+  --edge: rgb(0 0 0 / 0.35);
   border-color: rgb(255 255 255 / 0.6);
   background: transparent;
   color: #fff;
@@ -439,7 +453,7 @@ ol {
 }
 @media (max-width: 720px) {
   .header .logo.stacked {
-    --mark: 3.5rem;
+    --mark: 3.625rem;
   }
 }
 
@@ -510,7 +524,7 @@ ol {
   left: 0;
   width: 100px;
   height: 3px;
-  border-radius: 3px 3px 0 0;
+  border-radius: 2px 2px 0 0;
   background: var(--logo-red);
   opacity: 0;
   pointer-events: none;
@@ -1042,8 +1056,9 @@ ol {
 }
 .preview figcaption {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.125rem 1rem;
   padding: 0.75rem 1rem;
   border-radius: var(--r-md) var(--r-md) 0 0;
   background: var(--navy);
@@ -1116,8 +1131,7 @@ ol {
 }
 
 /* Try-it tasks */
-.task h3,
-.quiz legend {
+.task h3 {
   color: var(--navy);
   font-family: var(--display);
   font-size: 1.375rem;
@@ -1221,7 +1235,11 @@ ol {
   border: 0;
 }
 .quiz legend {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
+  padding: 0;
+  color: var(--navy);
+  font-size: 1.1875rem;
+  font-weight: 600;
 }
 .quiz label,
 .choices label,
@@ -1235,6 +1253,7 @@ ol {
 }
 .quiz label {
   max-width: 26rem;
+  min-height: 2.75rem;
   margin-bottom: 0.5rem;
   padding: 0 1rem;
   border: 1.5px solid var(--line);
@@ -1667,6 +1686,9 @@ ol {
 .course > .button,
 .course .actions {
   margin-top: 1.75rem;
+}
+.course > .lede + .button {
+  margin-top: 0.25rem;
 }
 /* The course's small task opens in place under its buttons. */
 .try-tray:not([hidden]) {
@@ -2281,7 +2303,7 @@ ol {
   color: var(--navy);
 }
 .photo-rows {
-  --row: 16rem;
+  --row: 19rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
@@ -2512,6 +2534,7 @@ ol {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .about-photo {
+    order: -1;
     aspect-ratio: 16 / 10;
   }
 }
@@ -2566,6 +2589,31 @@ ol {
   .window-side button {
     border: 1px solid var(--line-strong);
     background: var(--surface);
+  }
+}
+/* Phones: the classes are one row of tabs that scrolls sideways, not four rows of chips. */
+@media (max-width: 720px) {
+  .window-side {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-padding-inline: 1rem;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    /* A fade at the right edge says the row goes on. */
+    mask-image: linear-gradient(to right, var(--navy) calc(100% - 2.5rem), transparent);
+  }
+  .window-side::-webkit-scrollbar {
+    display: none;
+  }
+  /* Room after the last tab, so it clears the fade when the row is scrolled to its end. */
+  .window-side::after {
+    content: '';
+    flex: 0 0 1.5rem;
+  }
+  .window-side button {
+    flex: none;
+    white-space: nowrap;
+    scroll-snap-align: start;
   }
   .window-pane {
     min-height: 0;
@@ -2669,7 +2717,7 @@ ol {
     display: none;
   }
   html {
-    --header-h: 4.25rem;
+    --header-h: 4.5rem;
   }
   .header-row {
     gap: 0.75rem;
@@ -2842,7 +2890,7 @@ ol {
   .menu-button:active {
     transform: scale(0.97);
   }
-  .button.raised:active {
+  .button:active {
     transform: translateY(2px);
     box-shadow: 0 1px 0 var(--edge);
   }

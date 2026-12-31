@@ -124,6 +124,7 @@ function LokSewaTask() {
   return (
     <div>
       <h3>Answer a Lok Sewa practice question</h3>
+      <p>Pick one answer. You will see straight away if it is right.</p>
       <fieldset className="quiz">
         <legend>Which shortcut saves a document in MS Word?</legend>
         {ANSWERS.map((answer) => (

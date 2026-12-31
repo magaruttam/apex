@@ -28,6 +28,22 @@ export function CourseWindow() {
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
   const item = ITEMS[active]
 
+  // On phones the tabs are one row that scrolls sideways: keep the chosen one in view. Only the
+  // row scrolls (never the page), and only when the tab is cut off. The first move is instant: a
+  // smooth one would be cut short by the page jumping to a #course- link.
+  const moved = useRef(false)
+  useEffect(() => {
+    const tab = tabs.current[active]
+    const row = tab?.closest<HTMLElement>('.window-side')
+    if (!tab || !row || row.scrollWidth <= row.clientWidth) return
+    const t = tab.getBoundingClientRect()
+    const r = row.getBoundingClientRect()
+    const pad = 16
+    if (t.left < r.left + pad || t.right > r.right - pad * 2.5)
+      row.scrollBy({ left: t.left - r.left - pad, behavior: moved.current ? 'smooth' : 'instant' })
+    moved.current = true
+  }, [active])
+
   // Links to #course-<id> (the hero's F-keys) open that class. Listen to the click as well as
   // hashchange: a link to the hash already in the address fires no hashchange.
   useEffect(() => {

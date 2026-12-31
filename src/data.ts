@@ -175,6 +175,7 @@ export interface GalleryItem {
 
 // To add a photo: put it in public/images/ and a copy about 640px on the long side in
 // public/images/thumbs/ with the same name (camera data removed), then add a line here.
+// Ordered so the two photos of the same room never sit side by side.
 export const GALLERY: GalleryItem[] = [
   {
     file: 'apex-class-doorway.jpg',
@@ -184,25 +185,25 @@ export const GALLERY: GalleryItem[] = [
     category: 'classes',
   },
   {
-    file: 'apex-class-board.jpg',
-    width: 1200,
-    height: 1600,
-    alt: PHOTOS.classBoard.alt,
-    category: 'classes',
-  },
-  {
     file: 'apex-full-class.jpg',
     width: 1600,
     height: 1200,
     alt: PHOTOS.fullClass.alt,
     category: 'classes',
   },
-  { file: 'apex-test.jpg', width: 1600, height: 1200, alt: PHOTOS.test.alt, category: 'classes' },
   {
     file: 'apex-grammar-lesson.jpg',
     width: 1202,
     height: 1600,
     alt: PHOTOS.grammarLesson.alt,
+    category: 'classes',
+  },
+  { file: 'apex-test.jpg', width: 1600, height: 1200, alt: PHOTOS.test.alt, category: 'classes' },
+  {
+    file: 'apex-class-board.jpg',
+    width: 1200,
+    height: 1600,
+    alt: PHOTOS.classBoard.alt,
     category: 'classes',
   },
   {

@@ -121,6 +121,16 @@ typography:
     fontFamily: "Bricolage Grotesque Variable, sans-serif"
     fontSize: "1.5rem"
     fontWeight: 700
+  page-title:
+    fontFamily: "Bricolage Grotesque Variable, sans-serif"
+    fontSize: "clamp(2.125rem, 1.6rem + 2vw, 3.25rem)"
+    fontWeight: 750
+    lineHeight: 1.02
+    letterSpacing: "-0.025em"
+  journey-title:
+    fontFamily: "Bricolage Grotesque Variable, sans-serif"
+    fontSize: "clamp(1.625rem, 1.3rem + 1vw, 2.125rem)"
+    fontWeight: 700
   title:
     fontFamily: "Bricolage Grotesque Variable, sans-serif"
     fontSize: "1.375rem"
@@ -234,7 +244,7 @@ No all-caps labels, no eyebrows above headings, no arrows appended to links.
 
 ## Layout
 
-Content is at most 76rem wide with 1.25rem side margins. Breakpoints are 1080px (the header links collapse into the Menu button), 960px (columns stack; the course window's side list becomes wrapped tabs) and 720px (phone: menu collapses, the F-keys hide because the window tabs repeat them, a Call / WhatsApp bar stays at the bottom).
+Content is at most 76rem wide with 1.25rem side margins. Breakpoints are 1080px (the header links collapse into the Menu button), 960px (columns stack; the course window's side list becomes wrapped tabs) and 720px (phone: the header is 72px, menu collapses, the F-keys hide because the window tabs repeat them, a Call / WhatsApp bar stays at the bottom).
 
 Left-aligned throughout. The home page has four parts, each with its own form:
 
@@ -261,15 +271,16 @@ Mostly flat. Shadows only on: keys (their 3px travel, which buttons borrow on ho
 - **Reviews** (`Proof.tsx`, data in `REVIEWS`): "What our students say" after the classes: quotes on the page with a red opening mark, name, course and an optional result in green; no boxes. Empty until Apex supplies real reviews; until then nothing shows anywhere, not even a placeholder note. Never fill it with guesses.
 - **Desk** (`HeroKeyboard.tsx`): a real text field ("I want to learn …") on a screen. It types class names by itself, lighting each key it uses, until the visitor clicks or types; then it shows a WhatsApp link for what they typed. Pauses off-screen; with reduced motion it shows one phrase and does not type. Tapping on-screen keys types without opening the phone keyboard.
 - **F-keys:** links to each class in the course window (`#course-<id>`).
-- **Course window** (`CourseWindow.tsx`): title bar with the path, a side list of classes grouped Computer / Languages / School tuition (ARIA tabs, arrow keys), and a pane in this order: title, lede and who it is for; what you learn (two columns, at most 52rem wide); the two actions; then, after a thin line, a one-minute task whose heading carries a small yellow "Try it" tag. The actions come before the task so asking about the course stays on screen. Spreadsheet rows are 40px and the sheet is at most 30rem wide. The pane fades in over 0.22s when it changes.
+- **Course window** (`CourseWindow.tsx`): title bar with the path, a side list of classes grouped Computer / Languages / School tuition (ARIA tabs, arrow keys; on tablets wrapped tabs, on phones one row that scrolls sideways with a fade at the right edge and keeps the chosen tab in view), and a pane in this order: title, lede and who it is for; what you learn (two columns, at most 52rem wide); the two actions; then, after a thin line, a one-minute task whose heading carries a small yellow "Try it" tag. The actions come before the task so asking about the course stays on screen. Spreadsheet rows are 40px and the sheet is at most 30rem wide. Every task is a heading, one muted instruction line, then the task; the Lok Sewa question is a 19px semibold legend (not a second heading) above 44px answer rows. The pane fades in over 0.22s when it changes.
 - **Tasks** (`Tasks.tsx`): the spreadsheet, typing test, Lok Sewa question and VAT bill (one per computer course).
 - **Message preview** (`MessagePreview.tsx`): the exact WhatsApp message the enquiry form will send, updated as the visitor types.
 - **Picture:** `Picture` in `Layout.tsx`, fed from `PHOTOS` in `src/data.ts`. Every photo is a real photo of Apex (`public/images/apex-*.jpg`, 1600px on the long side, camera data removed); each can set `position` (object-position) to keep its subject when a frame crops it. A stock stand-in would carry `sample: true` and show a yellow "Sample photo" tag in development.
-- **Gallery** (`src/pages/Gallery.tsx`, data in `GALLERY` in `src/data.ts`): category filters (toggle buttons with counts; selected is yellow; at present All photos, Classes and Office, since which course each class is has not been confirmed) above justified rows. Each photo keeps its own shape (`--ratio`), rows fill the width, and tab order follows reading order. Thumbnails come from `public/images/thumbs/` (640px on the long side).
+- **Gallery** (`src/pages/Gallery.tsx`, data in `GALLERY` in `src/data.ts`): category filters (toggle buttons with counts; selected is yellow; at present All photos, Classes and Office, since which course each class is has not been confirmed) above justified rows. Each photo keeps its own shape (`--ratio`), rows fill the width, and tab order follows reading order. Rows aim for 19rem tall on wide screens (9rem on phones), so the six photos fill two rows of three; the list is ordered so the two photos of the same room never sit side by side. Thumbnails come from `public/images/thumbs/` (640px on the long side).
 - **Photo viewer:** a modal `<dialog>` on a 97% navy backdrop: the large photo, its description, "Category, photo 3 of 10", and previous, next and close buttons. Arrow keys and a 50px swipe move between photos; Escape closes and focus returns to the photo that opened it.
 - **Map:** an embedded map of Yari Chowk on the Contact page (a search, not an exact pin), with a raised "Get directions" button over its bottom-left corner (below the map on phones).
 - **Contact page** (`/contact/`): a navy panel with "Call or WhatsApp", the number in the display face (white, yellow on hover) and two raised buttons, yellow "Call now" and white "Chat on WhatsApp"; the enquiry form on the right; then "Visit us" with the address and map. On phones the order is panel, form, map. The form puts Course and Best time side by side (stacked on phones) and marks optional fields with a muted "(optional)".
-- **Raised buttons** (`.button.raised`, Contact only): pressed like a Desk key. A 4px solid bottom edge in a darker shade (action-dark, yellow-dark or key-edge), 56px high, the icon in a 40px round chip; the submit adds a trailing arrow. Variants: red (default), `.yellow` (navy chip) and `.white` (yellow-tint chip, red icon). Yellow focus ring.
+- **Buttons** (`.button`, everywhere): every button is a key, like the Desk keyboard, with a 3px solid edge under it (`--edge`) that it sinks onto while pressed. Primary is action red on an action-dark edge; `.outline` is a white key (surface, 1px key-edge border and edge) that fills with navy from the bottom on hover; `.light` and `.ghost` keep their colours with their own edge.
+- **Raised buttons** (`.button.raised`, Contact only, the bigger version): pressed like a Desk key. A 4px solid bottom edge in a darker shade (action-dark, yellow-dark or key-edge), 56px high, the icon in a 40px round chip; the submit adds a trailing arrow. Variants: red (default), `.yellow` (navy chip) and `.white` (yellow-tint chip, red icon). Yellow focus ring.
 - **Top bar:** navy strip with the address and WhatsApp number on every page.
 - **Icons:** 24px line icons, 2px round stroke, from the one set in `Icons.tsx`. Used only beside actions and as ticks.
 
@@ -282,7 +293,7 @@ One entrance, then motion only where it answers the visitor. Transform and opaci
 - **Page title** (`PageTitle`): no band, no rule, no photo. The h1 (34–52px) and one navy subtitle line (18px, weight 500) lead straight into the page's content, which starts 2.5rem below (1.75rem on phones). An optional `aside` sits on the right (26rem wide), top-aligned with the title.
 - **Course finder** (`CourseFinder`, the Courses title's aside): a white box with "What do you want to learn?" and a search field. Typing matches course names, descriptions, who-for and topics (every word must match), and the matching courses appear as F-keys that jump to the course and light it. No match: "Not in our course lists. Call … and ask". The box stays compact while empty, and results are announced politely to screen readers.
 - **Course actions** (`/courses/`): each computer course ends with "Ask about <course> fees" (its own label, never the same text on every course) and "Try a small task", which opens that course's task from `Tasks.tsx` in place, in a white box under the buttons (aria-expanded; the button then reads "Close the task"). The language and tuition sections have only their own ask button ("Ask about language class fees", "Ask about tuition fees"). The 日本語 한국어 line sits under the Japanese and Korean title, lined up with it.
-- **About page:** the story (left) beside one tall photo (right); then "What we value" as a row of four, each under a 2px navy rule (two columns on tablets, one on phones); then "What you can study here" on mist: the homepage's F1–F6 keys as links to each course (6 across, 3 on tablets, 2 on phones), lit yellow on hover.
+- **About page:** the story (left) beside one tall photo (right; on one column the photo comes first, under the title); then "What we value" as a row of four, each under a 2px navy rule (two columns on tablets, one on phones); then "What you can study here" on mist: the homepage's F1–F6 keys as links to each course (6 across, 3 on tablets, 2 on phones), lit yellow on hover.
 - **Header** (`Header` in `Layout.tsx`): sticky with `top: -2.5rem`, so the navy address bar scrolls away and only the logo row stays (5rem; 4.25rem on phones, `--header-h`). It stays paper; once the page moves under it, it gains a line-strong bottom rule and a faint shadow, never a colour change or a height change. In-page jumps and sticky blocks sit below it (`scroll-padding-top: header + 1.5rem`, which Lenis also keeps).
 - **Nav marker and rolling links:** one 3px logo-red bar under the current page's link text. It slides (translateX + scaleX, 380ms ease-out) to the link under a mouse or keyboard focus and returns on leave; it never glides in on page load, and touch taps don't move it. On hover with a mouse (or on keyboard focus) the link text rolls up: an aria-hidden copy rises into place (420ms). Hidden in the phone menu, where the current page has a 3px red rule on the left and the links come in one after another (35ms apart).
 - **Button hover:** with a mouse, buttons rise 2px onto a 3px solid edge one step darker than their hover face (primary #7a180b, outline navy-deep, light yellow-dark) and press down 1px on click (80ms), like the keys. Outline buttons fill navy from the bottom (scaleY, 260ms). The phone icon rings once; other icons hop 2px. Raised buttons keep their own press. All off with reduced motion and on touch screens.
@@ -291,7 +302,7 @@ One entrance, then motion only where it answers the visitor. Transform and opaci
 - **Page changes** (CSS cross-document view transitions, in `index.css`): the old page fades up 12px and away (220ms), the new one rises 20px and fades in (460ms, ease-out, 80ms later). The header and the phone call bar have their own transition names and stay still. Browsers without support just open the page.
 - **Smooth scrolling** (`src/smoothScroll.ts`, Lenis): mouse wheels and trackpads glide (lerp 0.1); touch screens keep native scrolling. In-page links glide to their target (1.1s) and still update the address and fire `hashchange`, so the F-keys and the goal finder still pick a course tab; links into the course window show the whole window. The skip link keeps the browser's jump so focus moves. Off with reduced motion.
 - **Hero entrance** (the page's one entrance): headline, lede, actions and the Desk rise 16px and fade in, in reading order (640ms, 90ms apart).
-- **Presses:** buttons, F-keys, filters, course tabs and the menu button shrink to 97% while pressed; raised buttons instead sink 3px onto their edge. Text-link icons and the raised submit arrow nudge 3px on hover.
+- **Presses:** F-keys, filters, course tabs and the menu button shrink to 97% while pressed; every button instead sinks 2px onto its edge. Text-link icons and the raised submit arrow nudge 3px on hover.
 - **Phone menu:** drops in 8px (220ms).
 - **Course window:** a new class builds in: heading, then lede, then each topic 30ms apart.
 - **Enquiry preview:** each new line of the message slides into the bubble as it is filled in.
