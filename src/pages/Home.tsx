@@ -11,8 +11,9 @@ import { MAP, PHONE, PHOTOS, TEL, WHATSAPP } from '../data.ts'
 
 const GREETING = 'Hello Apex Computer Institute, I would like to ask about a class.'
 
-// The classes the hero headline rolls through, in order.
-const TOPICS = ['Computer', 'Typing', 'Lok Sewa', 'Tally', 'Japanese', 'Korean', 'Tuition']
+// What the hero headline rolls through, in order: "Learn [word] at Apex". Tuition shows its
+// subjects by name. Lok Sewa is left out: "Learn Lok Sewa" doesn't read, and it is a computer course.
+const TOPICS = ['Computer', 'Typing', 'Tally', 'Japanese', 'Korean', 'Maths', 'Science', 'Accounts']
 
 export default function Home() {
   const [draft, setDraft] = useState(GREETING)
@@ -48,12 +49,14 @@ export default function Home() {
             {/* The red word follows the screen beside it; screen readers get one steady heading. */}
             <h1 className="hero-title">
               <span className="sr-only">
-                Computer, typing, Lok Sewa, Tally, Japanese, Korean and tuition classes at Apex
+                Learn computer, typing, Tally, Japanese, Korean, maths, science or accounts at Apex
                 Computer Institute, Surkhet
               </span>
               <span aria-hidden="true">
-                <RollingWord word={topic} />
-                classes at Apex
+                <span className="hero-line">
+                  Learn <RollingWord word={topic} />
+                </span>
+                at Apex
               </span>
             </h1>
             <p className="hero-lede">
@@ -91,9 +94,9 @@ export default function Home() {
 
       <section className="wrap visit" aria-labelledby="visit-title">
         <div className="visit-photos">
-          <Picture photo={PHOTOS.lab} className="vp-main" />
-          <Picture photo={PHOTOS.teacher} className="vp-a" />
-          <Picture photo={PHOTOS.typing} className="vp-b" />
+          <Picture photo={PHOTOS.classDoorway} className="vp-main" />
+          <Picture photo={PHOTOS.test} className="vp-a" />
+          <Picture photo={PHOTOS.grammarLesson} className="vp-b" />
         </div>
         <div className="visit-copy">
           <h2 id="visit-title">Come and see a class</h2>

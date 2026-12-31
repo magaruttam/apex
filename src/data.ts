@@ -109,40 +109,45 @@ export const ENQUIRY_OPTIONS = [
 export interface Photo {
   src: string
   alt: string
-  /** A free stock photo standing in for a real one. Every sample must be replaced before launch. */
+  /** CSS object-position: the part of the photo to keep when its frame crops it. */
+  position?: string
+  /** A stock photo standing in for a real one. Must be replaced before launch. */
   sample?: boolean
 }
 
-// TEMPORARY: free Unsplash photos so the design can be judged. They do not show Apex and must
-// be replaced with real photos of the institute before the site goes live (see PRODUCT.md).
-// To swap one, put the real photo in public/images/, change its src, write a true alt text
-// and remove `sample: true`.
+// Real photos of Apex, supplied by the institute. Web copies are 1600px on the long side with
+// camera data removed; alt texts say only what is in the picture. `position` picks the part of
+// the photo to keep when a frame crops it (CSS object-position).
 export const PHOTOS = {
-  lab: {
-    src: '/images/sample-lab.jpg',
-    alt: 'Students working at computers in a computer lab',
-    sample: true,
+  classDoorway: {
+    src: '/images/apex-class-doorway.jpg',
+    alt: 'A class of students at their desks, seen through the classroom door',
+    position: '50% 70%',
   },
-  teacher: {
-    src: '/images/sample-teacher.jpg',
-    alt: 'A teacher helping a student at a laptop',
-    sample: true,
+  classBoard: {
+    src: '/images/apex-class-board.jpg',
+    alt: 'A teacher writing on the board while a full class of students takes notes',
+    position: '50% 75%',
   },
-  typing: { src: '/images/sample-typing.jpg', alt: 'Hands typing on a keyboard', sample: true },
-  learners: {
-    src: '/images/sample-learners.jpg',
-    alt: 'Adult learners working together at laptops',
-    sample: true,
+  office: {
+    src: '/images/apex-office.jpg',
+    alt: 'The front office, with Japanese and Korean language banners on the wall and students waiting to speak to staff',
+    position: '50% 55%',
   },
-  tuition: {
-    src: '/images/sample-tuition.jpg',
-    alt: 'A tutor helping a student with maths at a desk',
-    sample: true,
+  test: {
+    src: '/images/apex-test.jpg',
+    alt: 'Students writing at their desks in a large classroom while a teacher looks on',
+    position: '50% 60%',
   },
-  language: {
-    src: '/images/sample-language.jpg',
-    alt: 'A teacher with two students at a computer',
-    sample: true,
+  fullClass: {
+    src: '/images/apex-full-class.jpg',
+    alt: 'A packed classroom of students with notebooks and calculators, seen from the back',
+    position: '50% 55%',
+  },
+  grammarLesson: {
+    src: '/images/apex-grammar-lesson.jpg',
+    alt: 'A teacher going over an English grammar exercise on the board with two students',
+    position: '50% 45%',
   },
 } satisfies Record<string, Photo>
 
@@ -150,13 +155,11 @@ export const PHOTOS = {
 export const MAP_EMBED =
   'https://maps.google.com/maps?q=Yari+Chowk,+Birendranagar,+Surkhet,+Nepal&z=16&output=embed'
 
-export type GalleryCategory = 'computer' | 'typing' | 'language' | 'tuition'
+export type GalleryCategory = 'classes' | 'office'
 
 export const GALLERY_CATEGORIES: Record<GalleryCategory, string> = {
-  computer: 'Computer classes',
-  typing: 'Typing',
-  language: 'Languages',
-  tuition: 'Tuition',
+  classes: 'Classes',
+  office: 'Office',
 }
 
 export interface GalleryItem {
@@ -166,92 +169,48 @@ export interface GalleryItem {
   height: number
   alt: string
   category: GalleryCategory
-  /** TEMPORARY: a free stock photo. Replace with a real photo of Apex before launch. */
+  /** A stock photo standing in for a real one. Must be replaced before launch. */
   sample?: boolean
 }
 
-// To add a real photo: put it in public/images/ and a copy about 640px wide in
-// public/images/thumbs/ with the same name, then add a line here. Remove the samples.
+// To add a photo: put it in public/images/ and a copy about 640px on the long side in
+// public/images/thumbs/ with the same name (camera data removed), then add a line here.
 export const GALLERY: GalleryItem[] = [
   {
-    file: 'sample-lab.jpg',
+    file: 'apex-class-doorway.jpg',
+    width: 1200,
+    height: 1600,
+    alt: PHOTOS.classDoorway.alt,
+    category: 'classes',
+  },
+  {
+    file: 'apex-class-board.jpg',
+    width: 1200,
+    height: 1600,
+    alt: PHOTOS.classBoard.alt,
+    category: 'classes',
+  },
+  {
+    file: 'apex-full-class.jpg',
     width: 1600,
-    height: 1067,
-    alt: 'Students working at computers in a computer lab',
-    category: 'computer',
-    sample: true,
+    height: 1200,
+    alt: PHOTOS.fullClass.alt,
+    category: 'classes',
+  },
+  { file: 'apex-test.jpg', width: 1600, height: 1200, alt: PHOTOS.test.alt, category: 'classes' },
+  {
+    file: 'apex-grammar-lesson.jpg',
+    width: 1202,
+    height: 1600,
+    alt: PHOTOS.grammarLesson.alt,
+    category: 'classes',
   },
   {
-    file: 'sample-typing.jpg',
-    width: 900,
-    height: 1599,
-    alt: 'Hands typing on a keyboard',
-    category: 'typing',
-    sample: true,
-  },
-  {
-    file: 'sample-teacher.jpg',
-    width: 1400,
-    height: 933,
-    alt: 'A teacher helping a student at a laptop',
-    category: 'computer',
-    sample: true,
-  },
-  {
-    file: 'sample-language.jpg',
-    width: 1400,
-    height: 1050,
-    alt: 'A teacher with two students at a computer',
-    category: 'language',
-    sample: true,
-  },
-  {
-    file: 'sample-tuition.jpg',
-    width: 1400,
-    height: 787,
-    alt: 'A tutor helping a student with maths at a desk',
-    category: 'tuition',
-    sample: true,
-  },
-  {
-    file: 'sample-learners.jpg',
-    width: 1400,
-    height: 936,
-    alt: 'Adult learners working together at laptops',
-    category: 'computer',
-    sample: true,
-  },
-  {
-    file: 'sample-keys.jpg',
-    width: 900,
-    height: 1348,
-    alt: 'Fingers on a white keyboard',
-    category: 'typing',
-    sample: true,
-  },
-  {
-    file: 'sample-tutoring.jpg',
-    width: 1400,
-    height: 933,
-    alt: 'A tutor and a student working through a notebook',
-    category: 'tuition',
-    sample: true,
-  },
-  {
-    file: 'sample-class.jpg',
-    width: 1400,
-    height: 934,
-    alt: 'Learners at computers in a classroom',
-    category: 'computer',
-    sample: true,
-  },
-  {
-    file: 'sample-young.jpg',
-    width: 1400,
-    height: 933,
-    alt: 'Two young students looking at a computer screen',
-    category: 'computer',
-    sample: true,
+    file: 'apex-office.jpg',
+    width: 1600,
+    height: 1200,
+    alt: PHOTOS.office.alt,
+    category: 'office',
   },
 ]
 

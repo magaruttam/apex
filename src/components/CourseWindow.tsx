@@ -144,17 +144,17 @@ function CoursePane({ course }: { course: Course }) {
           </li>
         ))}
       </ul>
-      <div className="pane-try">
-        <p className="try-title">Try a small piece now</p>
-        <div className="task">
-          <Task />
-        </div>
-      </div>
       <div className="actions">
         <Ask about={course.name} />
         <a className="button outline" href={`/courses/#${course.id}`}>
           Read the full course
         </a>
+      </div>
+      {/* The task comes after the actions, so asking about the course stays on screen. */}
+      <div className="pane-try">
+        <div className="task">
+          <Task />
+        </div>
       </div>
     </>
   )
@@ -174,7 +174,7 @@ function OtherPane({ id }: { id: 'languages' | 'tuition' }) {
             now.
           </p>
         </div>
-        <Picture photo={PHOTOS.language} className="pane-photo" />
+        <Picture photo={PHOTOS.office} className="pane-photo" />
         <div className="actions">
           <Ask about="Japanese / Korean language" />
           <a className="button outline" href="/courses/#languages">
@@ -198,7 +198,7 @@ function OtherPane({ id }: { id: 'languages' | 'tuition' }) {
           <li key={s}>{s}</li>
         ))}
       </ul>
-      <Picture photo={PHOTOS.tuition} className="pane-photo" />
+      <Picture photo={PHOTOS.fullClass} className="pane-photo" />
       <div className="actions">
         <Ask about="Class 10–12 tuition" />
         <a className="button outline" href="/courses/#tuition">

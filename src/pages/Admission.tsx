@@ -20,7 +20,7 @@ const STEPS: { name: string; text: string; body: () => ReactNode; visual: () => 
   {
     name: 'Choose a course',
     text: 'Read the course list, or call us for advice.',
-    visual: () => <Picture photo={PHOTOS.typing} />,
+    visual: () => <Picture photo={PHOTOS.office} />,
     body: () => (
       <>
         <div className="journey-keys">
@@ -90,7 +90,7 @@ const STEPS: { name: string; text: string; body: () => ReactNode; visual: () => 
   {
     name: 'Start your class',
     text: 'Agree a class time that suits you and begin.',
-    visual: () => <Picture photo={PHOTOS.teacher} />,
+    visual: () => <Picture photo={PHOTOS.grammarLesson} />,
     body: () => (
       <div className="actions">
         <a

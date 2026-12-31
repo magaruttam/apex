@@ -102,7 +102,7 @@ export function Header({ page }: { page: string }) {
       <div className="header-bar">
         <div className="wrap header-row">
           <a href="/" className="home-link" aria-label="Apex Computer Institute, home">
-            <Logo layout="side" />
+            <Logo layout="stacked" />
           </a>
           <button
             type="button"
@@ -279,7 +279,13 @@ export function PageTitle({
 export function Picture({ photo, className }: { photo: Photo; className?: string }) {
   return (
     <figure className={className ? `picture ${className}` : 'picture'}>
-      <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+      <img
+        src={photo.src}
+        alt={photo.alt}
+        loading="lazy"
+        decoding="async"
+        style={photo.position ? { objectPosition: photo.position } : undefined}
+      />
       {/* A reminder while developing; samples must be replaced before launch. */}
       {photo.sample && import.meta.env.DEV && <span className="sample-tag">Sample photo</span>}
     </figure>

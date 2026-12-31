@@ -35,10 +35,13 @@ const PHRASES = [
 const MATCH: [RegExp, string][] = [
   [/japan/, 'Japanese'],
   [/korea/, 'Korean'],
-  [/lok|sewa/, 'Lok Sewa'],
+  [/lok|sewa/, 'Computer'],
   [/tally/, 'Tally'],
   [/typ|nepali|preeti|unicode/, 'Typing'],
-  [/tuition|class|math|science|account|economic/, 'Tuition'],
+  [/math/, 'Maths'],
+  [/science/, 'Science'],
+  [/account/, 'Accounts'],
+  [/economic/, 'Economics'],
   [/computer|office|word|excel|powerpoint|basic/, 'Computer'],
 ]
 

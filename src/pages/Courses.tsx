@@ -194,7 +194,7 @@ export default function Courses() {
                 <span lang="ja">日本語</span> <span lang="ko">한국어</span>
               </p>
             </CourseHead>
-            <Picture photo={PHOTOS.language} className="course-photo" />
+            <Picture photo={PHOTOS.office} className="course-photo" />
             <p className="lede">
               Classes in both languages at Yari Chowk. Contact us for the levels and class times
               running now.
@@ -207,7 +207,7 @@ export default function Courses() {
             data-reading={reading === 'tuition' || undefined}
           >
             <CourseHead id="tuition" title="Tuition for Class 10, 11 and 12" />
-            <Picture photo={PHOTOS.tuition} className="course-photo" />
+            <Picture photo={PHOTOS.fullClass} className="course-photo" />
             <p className="lede">
               Subject tuition for school and +2 students. Tell us your class and we will confirm
               which subjects are running.

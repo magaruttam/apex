@@ -69,14 +69,14 @@ Not taught, so never list: graphic design, web design, programming, hardware and
 
 ## Evidence on Hand
 
-The logo, course topics and contact details above are the only confirmed material. Do not invent any of the following; request it or leave it out:
+The logo, course topics, contact details and six photos of the institute are the only confirmed material. The photos (supplied 31 Dec 2026) show classrooms, a class at the board, a small grammar lesson, a test and the front office with Japanese and Korean banners; which course each class is has not been confirmed, so captions and alt texts describe only what is visible. Do not invent any of the following; request it or leave it out:
 
 - Email, social pages, exact map pin and opening hours
 - Fees, durations, schedules and batch sizes
 - Student results, testimonials, placement numbers and years in operation
 - Teacher names and qualifications, accreditation and affiliations (never imply CTEVT or NSTB)
 - The founder's name, message and any positions held, until the founder approves them
-- Photos of the institute, classes or students
+- Photos of the building, signboard or street, and of the computer lab or typing classes (none supplied yet)
 
 Help with study or work in Japan or Korea has not been confirmed as a service. Do not claim it.
 

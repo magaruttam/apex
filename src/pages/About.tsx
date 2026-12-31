@@ -45,7 +45,7 @@ export default function About() {
             start businesses and serve their communities.
           </p>
         </div>
-        <Picture photo={PHOTOS.teacher} className="about-photo" />
+        <Picture photo={PHOTOS.classBoard} className="about-photo" />
       </div>
       <section className="wrap values" aria-labelledby="values-title">
         <h2 id="values-title">What we value</h2>
